@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="tl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101b2b" />
+    <title>Para kay Cyrille ♡</title>
+    <style>
+      :root {
+        --navy: #101b2b;
+        --cream: #fff8ec;
+        --gold: #e8c982;
+        --rose: #d98e91;
+        --ink: #354052;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--cream);
+        font-family: Georgia, "Times New Roman", serif;
+        background:
+          radial-gradient(ellipse at 20% 10%, #29405a 0, transparent 35%),
+          radial-gradient(ellipse at 85% 80%, #452d43 0, transparent 35%),
+          linear-gradient(145deg, #0b1422, #17283a 55%, #241c2d);
+        overflow-x: hidden;
+      }
+      body:before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.35;
+        background-image:
+          radial-gradient(1px 1px at 10% 20%, #fff 99%, transparent),
+          radial-gradient(2px 2px at 70% 30%, #f5dfaa 99%, transparent),
+          radial-gradient(1px 1px at 40% 80%, #fff 99%, transparent),
+          radial-gradient(1px 1px at 90% 65%, #fff 99%, transparent);
+        background-size:
+          190px 170px,
+          260px 230px,
+          220px 200px,
+          300px 270px;
+      }
+      .snow {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .snow span {
+        position: absolute;
+        top: -10px;
+        color: #fff;
+        opacity: 0.7;
+        animation: fall linear infinite;
+      }
+      .snow span:nth-child(1) {
+        left: 8%;
+        animation-duration: 12s;
+      }
+      .snow span:nth-child(2) {
+        left: 24%;
+        animation-duration: 17s;
+        animation-delay: 2s;
+      }
+      .snow span:nth-child(3) {
+        left: 48%;
+        animation-duration: 14s;
+        animation-delay: 4s;
+      }
+      .snow span:nth-child(4) {
+        left: 67%;
+        animation-duration: 19s;
+        animation-delay: 1s;
+      }
+      .snow span:nth-child(5) {
+        left: 88%;
+        animation-duration: 15s;
+        animation-delay: 3s;
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(110vh) rotate(360deg);
+        }
+      }
+      main {
+        width: min(900px, 92%);
+        margin: auto;
+        padding: 58px 0 70px;
+        position: relative;
+      }
+      .top {
+        text-align: center;
+        margin-bottom: 34px;
+      }
+      .eyebrow {
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        font:
+          11px Arial,
+          sans-serif;
+        color: var(--gold);
+      }
+      h1 {
+        font-size: clamp(34px, 7vw, 58px);
+        font-weight: 400;
+        margin: 13px 0 8px;
+        color: #fff4dc;
+      }
+      h1 span {
+        color: var(--rose);
+      }
+      .subtitle {
+        font:
+          14px Arial,
+          sans-serif;
+        color: #c7d0dc;
+        letter-spacing: 0.08em;
+      }
+      .envelope-wrap {
+        display: grid;
+        place-items: center;
+        margin: 38px auto 24px;
+      }
+      .envelope {
+        width: min(310px, 80vw);
+        height: 190px;
+        position: relative;
+        cursor: pointer;
+        border: 0;
+        background: transparent;
+        perspective: 900px;
+        filter: drop-shadow(0 18px 22px #0006);
+      }
+      .env-back {
+        position: absolute;
+        inset: 0;
+        background: #c9a66c;
+        border-radius: 8px;
+      }
+      .env-front {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(145deg, #f0d9a9, #bd925a);
+        clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+        border-radius: 8px;
+      }
+      .env-flap {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(145deg, #f6e4bd, #c8a06a);
+        clip-path: polygon(0 0, 100% 0, 50% 62%);
+        transform-origin: top;
+        transition: transform 0.8s ease;
+        z-index: 3;
+      }
+      .seal {
+        position: absolute;
+        z-index: 4;
+        left: 50%;
+        top: 56%;
+        transform: translate(-50%, -50%);
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #b85e69, #7d3445);
+        display: grid;
+        place-items: center;
+        color: #ffe8d4;
+        font-size: 22px;
+        box-shadow: 0 3px 8px #57313b66;
+      }
+      .envelope.open .env-flap {
+        transform: rotateX(180deg);
+        z-index: 0;
+      }
+      .envelope.open {
+        cursor: default;
+      }
+      .hint {
+        font:
+          12px Arial,
+          sans-serif;
+        color: #d9dce1;
+        letter-spacing: 0.1em;
+        text-align: center;
+        margin-top: 8px;
+      }
+      .letter {
+        display: none;
+        background: var(--cream);
+        color: var(--ink);
+        border-radius: 5px;
+        padding: clamp(25px, 6vw, 58px);
+        box-shadow: 0 22px 70px #0007;
+        position: relative;
+        overflow: hidden;
+      }
+      .letter:before {
+        content: "";
+        position: absolute;
+        inset: 12px;
+        border: 1px solid #dfc99f;
+        pointer-events: none;
+      }
+      .letter.show {
+        display: block;
+        animation: rise 0.9s ease both;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(25px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .letter-head {
+        text-align: center;
+        margin-bottom: 28px;
+        position: relative;
+      }
+      .letter-head .small {
+        font:
+          11px Arial,
+          sans-serif;
+        letter-spacing: 0.22em;
+        color: #a17b4b;
+        text-transform: uppercase;
+      }
+      .letter-head h2 {
+        font-size: clamp(25px, 5vw, 37px);
+        font-weight: 400;
+        color: #9a5961;
+        margin: 12px 0 5px;
+      }
+      .letter-head .ornament {
+        color: #c39c5d;
+        letter-spacing: 0.4em;
+      }
+      .message {
+        font-size: clamp(16px, 2.2vw, 18px);
+        line-height: 1.9;
+        white-space: pre-line;
+        position: relative;
+      }
+      .message p {
+        margin: 0 0 19px;
+      }
+      .signature {
+        text-align: right;
+        margin-top: 30px;
+        color: #9a5961;
+        font-size: 22px;
+        font-style: italic;
+        position: relative;
+      }
+      .footer {
+        text-align: center;
+        margin-top: 26px;
+        color: #cbd2dc;
+        font:
+          11px Arial,
+          sans-serif;
+        letter-spacing: 0.16em;
+      }
+      #openBtn {
+        border: 1px solid #e8c982;
+        color: #f9e7c3;
+        background: #ffffff0d;
+        border-radius: 30px;
+        padding: 13px 25px;
+        font:
+          12px Arial,
+          sans-serif;
+        letter-spacing: 0.12em;
+        cursor: pointer;
+        transition: 0.25s;
+      }
+      #openBtn:hover {
+        background: #e8c982;
+        color: #172333;
+        transform: translateY(-2px);
+      }
+      @media (max-width: 520px) {
+        main {
+          padding-top: 40px;
+        }
+        .envelope {
+          height: 165px;
+        }
+        .letter {
+          padding: 28px 24px;
+        }
+        .letter:before {
+          inset: 8px;
+        }
+        .message {
+          line-height: 1.8;
+        }
+      }
+      @media print {
+        body {
+          background: white;
+          color: black;
+        }
+        .top,
+        .envelope-wrap,
+        .hint,
+        .footer {
+          display: none !important;
+        }
+        main {
+          width: 100%;
+          padding: 0;
+        }
+        .letter {
+          display: block !important;
+          box-shadow: none;
+          padding: 20px;
+        }
+        .letter:before {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="snow" aria-hidden="true">
+      <span>✦</span><span>❄</span><span>✧</span><span>❄</span><span>✦</span>
+    </div>
+    <main>
+      <header class="top">
+        <div class="eyebrow">A little note before the year ends</div>
+        <h1>Para kay <span>Cyrille</span> ☺</h1>
+      </header>
+
+      <div class="envelope-wrap">
+        <button class="envelope" id="envelope" aria-label="Buksan ang liham">
+          <div class="env-back"></div>
+          <div class="env-flap"></div>
+          <div class="env-front"></div>
+          <div class="seal">♡</div>
+        </button>
+      </div>
+      <div class="hint" id="hint">MAY ISANG LIHAM PARA SA'YO</div>
+      <div style="text-align: center; margin: 18px 0 34px">
+        <button id="openBtn">BUKSAN ANG LIHAM ✨</button>
+      </div>
+
+      <article class="letter" id="letter">
+        <div class="letter-head">
+          <div class="small">From the heart</div>
+          <h2>Hi, Cyrille ☺</h2>
+          <div class="ornament">✦ &nbsp; ♡ &nbsp; ✦</div>
+        </div>
+        <div class="message">
+          <p>
+            Hi cy☺️ ano HAHAH Merry Christmas and advance Happy Newyear na den
+
+            magiging busy kasi ako sa 31 kaya ngayon na lang AHAHAH,
+          </p>
+          <p>
+            yun dahil mapapit na nga magtapos ang taon gusto ko lang sabihin sayo
+            na, gusto ko lang magpasalamat sa lahat ng memories na pinagsamahan
+            natin, sa lahat ng masasayang moments, tawanan, kwentuhan at sa
+            lahat ng pagkakataon na naging masaya tayo. sobrang thankful ako na
+            nakilala kita at naging parte ka ng buhay ko.
+          </p>
+          <p>
+            alam kong marami akong pagkakamali, alam kong marami akong nagawang
+            kasalanan sayo, lalo na yung nagcheat ako, hindi kita napahalagahan
+            at hindi ko nakita yung sakit na nararamdaman mo sa bawat mali na
+            ginagawa ko. naging selfish ako at hindi ko naisip kung gaano kita
+            nasasaktan. alam kong hindi sapat ang sorry para maayos lahat ng
+            nagawa ko, pero gusto kong malaman mo na pinagsisisihan ko lahat ng
+            yun.
+          </p>
+          <p>
+            hanggang ngayon, gusto pa rin kita at mahal pa rin kita. hindi ko
+            alam kung paano ko aalisin yung sarili ko sa nakasanayan kong ikaw
+            yung nandyan, kasi kahit anong gawin ko, parang laging may kulang sa
+            buhay ko kapag wala ka. ikaw pa rin yung hinahanap-hanap ko at ikaw
+            pa rin yung gusto kong makasama.
+          </p>
+          <p>
+            kung okay lang sayo at kung may pagkakataon pa, sana mabigyan mo pa
+            ako ng chance na itama lahat ng pagkakamali ko at patunayan sayo na
+            kaya kong magbago. kung pwede pa, sana bumalik ka pa sakin at bigyan
+            natin ng pagkakataon yung sarili natin na ayusin kung ano man yung
+            nasira. pero kung hindi na talaga pwede at wala ka nang nararamdaman
+            para sakin, maiintindihan at tatanggapin ko.
+          </p>
+          <p>
+            gusto ko lang din malaman mo na kahit ano pa man ang mangyari, pwede
+            mo pa rin akong kausapin. kung may problema ka, may gusto kang
+            sabihin, may kailangan ka o may pinagdadaanan ka, nandito lang ako
+            at handa akong makinig sayo. hindi mo kailangang magdalawang-isip na
+            lumapit sakin, at kung gusto mong tigilan kita or wag nakong umepal
+            sa buhay mo gagawin ko lalayo ako sayo. kung ano man ang maging
+            desisyon mo, tatanggapin ko kasi mahal kita at ayokong pilitin ka sa
+            isang bagay na hindi mo naman gusto.
+          </p>
+          <p>
+            kung may iba ka mang piliin kasi alam ko naman na may iba ka ng
+            gusto, sana maging masaya ka. sana itrato ka nya nang tama, mahalin
+            ka nang totoo, pahalagahan ka at ibigay sayo yung pagmamahal na
+            deserve mo. sana makuha mo lahat ng bagay na gusto mo at sana hindi
+            mo na maranasan yung mga sakit na naranasan mo dahil sakin.
+          </p>
+          <p>
+            pero kung hindi man ako yung piliin mo, may isa lang sana akong
+            hihilingin. kung pwede, sana mayakap pa kita ulit kahit sa huling
+            pagkakataon. kahit saglit lang, gusto ko lang maramdaman ulit yung
+            yakap mo, hindi para pigilan ka, kundi para magkaroon ako ng isang
+            huling pagkakataon na mayakap yung taong minahal ko nang sobra.
+          </p>
+          <p>
+            salamat sa lahat, sa masasayang alaala, sa pagmamahal at sa panahong
+            naging parte tayo ng buhay ng isa't isa. pasensya na kung hindi ko
+            naibigay sayo yung pagmamahal na deserve mo noong tayo pa. kung may
+            babaguhin man ako sa nakaraan, lahat ng pagkakataong nasaktan kita
+            ang una kong itatama. sana kahit hindi na tayo tulad ng dati,
+            maalala mo pa rin na naging masaya rin tayo kahit papaano.
+          </p>
+          <p>
+            iloveyouuu😊at ingat ka palagii yun lang😅
+          </p>
+        </div>
+        <div class="signature">— always, ♡</div>
+      </article>
+      <div class="footer">MADE WITH SINCERITY · CHRISTMAS 2026</div>
+    </main>
+    <script>
+      const envelope = document.getElementById("envelope");
+      const openBtn = document.getElementById("openBtn");
+      const letter = document.getElementById("letter");
+      const hint = document.getElementById("hint");
+      function openLetter() {
+        if (letter.classList.contains("show")) return;
+        envelope.classList.add("open");
+        hint.textContent = "ISANG MENSAHE MULA SA PUSO ♡";
+        openBtn.textContent = "BUKAS NA ANG LIHAM";
+        openBtn.disabled = true;
+        setTimeout(() => {
+          letter.classList.add("show");
+          letter.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 450);
+      }
+      envelope.addEventListener("click", openLetter);
+      openBtn.addEventListener("click", openLetter);
+    </script>
+  </body>
+</html>
